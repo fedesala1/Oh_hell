@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Oh Hell - Lobby Torneo{% endblock %}
+
+{% block content %}
+    <div class="game-id-display">
+        <div>Codice Torneo:</div>
+        <div class="game-id-code" id="tournamentIdCode"></div>
+        <div>Condividi questo codice con i partecipanti!</div>
+    </div>
+
+    <div class="players-area" id="playersArea"></div>
+
+    <p id="waitingMessage" style="text-align:center; opacity:0.7;">
+        In attesa dei partecipanti...
+    </p>
+
+    <div id="matchesArea" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:15px; margin: 20px 0;">
+            <h2 style="margin:0;">Partite del Torneo</h2>
+            <a href="/" style="font-size:0.8em; color:#FFD700; text-decoration:none; opacity:0.8;">🏠 Home</a>
+        </div>
+        <div id="matchesList"></div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const LOGGED_USERNAME = "{{ current_user.username }}";
+    </script>
+    <script src="../static/utils.js"></script>
+    <script src="../static/tournament_lobby.js"></script>
+{% endblock %}

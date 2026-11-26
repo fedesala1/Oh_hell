@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %} Le mie statistiche - Oh Hell Online {% endblock %}
+
+{% block content %}
+    <div class="menu">
+        <h2>Le tue statistiche</h2>
+
+        <p>Nome utente: {{ user.username }}</p>
+        <p>Partite giocate: {{ user.games_played }}</p>
+        <p>Partite vinte: {{ user.games_won }}</p>
+        <p>Punti totali: {{ user.total_points }}</p>
+        <p>Tornei giocati: {{ user.tournaments_played }}</p>
+        <p>Tornei vinti: {{ user.tournaments_won }}</p>
+
+        <p><a href="/">Torna alla home</a></p>
+    </div>
+{% endblock %}

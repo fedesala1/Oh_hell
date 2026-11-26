@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %} Oh Hell Online {% endblock %}
+
+{% block content %}
+    <div class="topbar-wrap">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-avatar">{{ username[:2].upper() }}</div>
+                <span class="topbar-username">{{ username }}</span>
+            </div>
+            <div class="topbar-right">
+                <a href="/stats" class="topbar-link stats">Le mie statistiche</a>
+                <div class="topbar-sep"></div>
+                <a href="/logout" class="topbar-link">Esci</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-layout">
+        <div class="menu">
+            <h2>Partita singola</h2>
+            <div class="input-group">
+                <label for="numPlayers">Numero giocatori:</label>
+                <select id="numPlayers">
+                    <option value="2">2 giocatori</option>
+                    <option value="3">3 giocatori</option>
+                    <option value="4">4 giocatori</option>
+                    <option value="5">5 giocatori</option>
+                    <option value="6">6 giocatori</option>
+                </select>
+            </div>
+            <button onclick="createGame()">Crea Nuova Partita</button>
+
+            <div class="divider">- OPPURE -</div>
+
+            <div class="input-group">
+                <label for="gameIdInput">Codice partita:</label>
+                <input type="text" id="gameIdInput" placeholder="Inserisci codice partita">
+            </div>
+            <button onclick="joinGame()">Unisciti a Partita</button>
+        </div>
+
+        <div class="menu">
+            <h2>Torneo</h2>
+            <div class="input-group">
+                <label for="numPlayersTournament">Numero partecipanti:</label>
+                <select id="numPlayersTournament">
+                    <option value="5">5 partecipanti</option>
+                    <option value="6">6 partecipanti</option>
+                    <option value="7">7 partecipanti</option>
+                    <option value="8">8 partecipanti</option>
+                </select>
+            </div>
+            
+            <button onclick="createTournament()">Crea Torneo</button>
+            
+            <div class="divider">- OPPURE -</div>
+
+            <div class="input-group">
+                <label for="tournamentIdInput">Codice torneo:</label>
+                <input type="text" id="tournamentIdInput" placeholder="Inserisci codice torneo">
+            </div>
+
+            <button onclick="joinTournament()">Unisciti al Torneo</button>
+
+            <div class="divider">- OPPURE -</div>
+            <button onclick="viewMyTournaments()" class="secondary">I miei tornei</button>
+
+            <div id="myTournamentsArea" class="hidden">
+                <div id="myTournamentsList"></div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const LOGGED_USERNAME = "{{ username }}";
+    </script>
+    <script src="../static/utils.js"></script>
+    <script src="../static/index.js"></script>
+{% endblock %}

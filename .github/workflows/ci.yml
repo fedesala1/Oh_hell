@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, sprint-1, sprint-2]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install flake8
+      - run: flake8 app.py models.py database.py --max-line-length=120
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    needs: lint
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest tests/test_carta.py tests/test_mazzo.py tests/test_player.py tests/test_game.py tests/test_tournament.py -v
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest tests/test_integration.py -v

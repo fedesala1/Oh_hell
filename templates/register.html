@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %} Registrazione - Oh Hell Online {% endblock %}
+
+{% block content %}
+    <div class="menu">
+        <h2>Crea un account</h2>
+
+        <div class="input-group">
+            <label for="username">Nome utente:</label>
+            <input type="text" id="username" placeholder="Inserisci un nome utente">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Inserisci una password">
+        </div>
+
+        <div class="input-group">
+            <label for="confirmPassword">Conferma password:</label>
+            <input type="password" id="confirmPassword" placeholder="Ripeti la password">
+        </div>
+
+        <button onclick="registerUser()">Registrati</button>
+
+        <div class="divider">
+            - OPPURE -
+        </div>
+
+        <p>Hai già un account? <a href="/login">Accedi</a></p>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="../static/utils.js"></script>
+    <script src="../static/register.js"></script>
+{% endblock %}

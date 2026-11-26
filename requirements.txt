@@ -1,0 +1,14 @@
+flask
+flask-socketio
+pytest
+pytest-flask
+eventlet
+flake8
+Flask-SQLAlchemy
+Flask-Login
+Flask-Bcrypt
+psycopg2-binary
+gunicorn
+gevent
+gevent-websocket
+python-dotenv

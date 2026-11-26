@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Oh Hell - Gioco{% endblock %}
+
+{% block content %}
+    <div class="players-area" id="playersArea"></div>
+
+    <div id="boardMessageArea" class="board-message-area"></div>
+
+    <div class="game-center-row">
+        <div id="trumpArea" class="trump-area"></div>
+        <div class="board-area" id="boardArea"></div>
+    </div>
+
+    <div id="turnMessage"></div>
+
+    <div class="hand-divider"></div>
+
+    <div class="hand-area" id="handArea">
+        <h3 class="hand-title">Le Tue Carte</h3>
+        <div class="cards"></div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const LOGGED_USERNAME = "{{ username }}";
+        const urlParams = new URLSearchParams(window.location.search);
+        const TOURNAMENT_ID = urlParams.get('tournament_id') || '';
+    </script>
+    <script src="../static/utils.js"></script> 
+    <script src="../static/game_playing.js"></script>
+{% endblock %}

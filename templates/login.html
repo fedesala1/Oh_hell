@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %} Login - Oh Hell Online {% endblock %}
+
+{% block content %}
+    <div class="menu">
+        <h2>Accedi</h2>
+
+        <div class="input-group">
+            <label for="username">Nome utente:</label>
+            <input type="text" id="username" placeholder="Inserisci il tuo nome utente">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Inserisci la password">
+        </div>
+
+        <button onclick="loginUser()">Accedi</button>
+
+        <div class="divider">
+            - OPPURE -
+        </div>
+
+        <p>Non hai un account? <a href="/register">Registrati</a></p>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="../static/utils.js"></script>
+    <script src="../static/login.js"></script>
+{% endblock %}

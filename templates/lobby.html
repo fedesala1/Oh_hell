@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Oh Hell - Lobby{% endblock %}
+
+{% block content %}
+    <div class="game-id-display">
+        <div>Codice Partita:</div>
+        <div class="game-id-code" id="gameIdCode"></div>
+        <div>Condividi questo codice con gli altri giocatori!</div>
+    </div>
+    <div class="players-area" id="playersArea"></div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const LOGGED_USERNAME = "{{ current_user.username }}";
+    </script>
+    <script src="../static/utils.js"></script>
+    <script src="../static/lobby.js"></script>
+    <script>
+        if (new URLSearchParams(window.location.search).get('tournament_id')) {
+            document.querySelector('.game-id-display').style.display = 'none';
+        }
+    </script>
+{% endblock %}
